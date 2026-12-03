@@ -28,9 +28,17 @@ jobs:
       # Everything CI *can* verify: the SDK-free modules (roles.ts,
       # tag-format.ts, registration.ts) that hold all of the extension's
       # actual logic, extracted deliberately so they're testable without
-      # the SDK. Installed ad hoc, matching package.json's devDependencies
-      # — keep these versions in sync with package.json if you bump them.
+      # the SDK. Installed ad hoc at the exact versions in package-lock.json
+      # (an unpinned install pulls a newer Biome whose schema check and
+      # formatter reject biome.jsonc and the Markdown files) — keep these
+      # in sync with package.json/package-lock.json if you bump them.
+      #
+      # `npm install` still resolves the file: deps in package.json even
+      # with --no-save, so they're dropped from this checkout's copy first
+      # (CI-only; the committed package.json is untouched).
       - name: Install CI toolchain (SDK-free — see comment above)
-        run: npm install --no-save --no-audit --no-fund typescript@^5.9.3 @types/node@^24.1.0 tsx@^4.19.0 @biomejs/biome@^2.5.10
+        run: |
+          npm pkg delete dependencies devDependencies.@ableton-extensions/cli
+          npm install --no-save --no-audit --no-fund typescript@5.9.3 @types/node@24.13.3 tsx@4.23.12 @biomejs/biome@2.5.10
 
       - run: npm run ci
