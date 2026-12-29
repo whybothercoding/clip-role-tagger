@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). See [DEVLOG.md](DEVLOG.md) for the narrative behind these changes — how they were actually built, including what broke along the way.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-29
 
 ### Added
 - "Clear role" context menu action — right-click a clip to strip its `[TAG]` prefix, or a track header to clear it from every clip on that track in one undoable step. Color is left untouched: Live has no "no color" clip state to revert to, and guessing a replacement would clobber any manual recoloring done after tagging.
@@ -11,11 +11,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - CI (GitHub Actions) running lint, typecheck, and tests on every push and PR, scoped to the SDK-free modules — the actual `@ableton-extensions/sdk`-dependent build still requires a local copy of the (license-restricted, unredistributable) beta SDK.
 - Biome for linting and formatting.
 - A version-consistency check (`package.json` vs `manifest.json`) run before packaging and in CI.
-- Dependabot for devDependency and GitHub Actions updates.
 
 ### Changed
 - Extracted the pure name-formatting logic and the two hard-won registration invariants (see v3/v3.1 below) out of `extension.ts` into standalone, SDK-free modules (`tag-format.ts`, `registration.ts`) so they can be unit tested without the Ableton Extensions SDK installed.
-- **Renamed Clip Role Tagger → TaGiT** (`manifest.json`), and dropped the verbs from every menu label (`"Tag as: Bass"` → `"Bass"`, `"Clear role"` → `"Clear"`, etc.) — combined with Live's automatic menu grouping (below), the right-click menu now reads `"TaGiT: Bass"` instead of `"Clip Role Tagger: Tag as: Bass"`. `package.json`'s identifier moved to `tagit` for consistency; the GitHub repo slug is unchanged. See DEVLOG.md. Future `.ablx` builds are named `TaGiT-1.0.0.ablx` — the published v1.0.0 release keeps its original filename.
+- **Renamed Clip Role Tagger → TaGiT** (`manifest.json`), and dropped the verbs from every menu label (`"Tag as: Bass"` → `"Bass"`, `"Clear role"` → `"Clear"`, etc.) — combined with Live's automatic menu grouping (below), the right-click menu now reads `"TaGiT: Bass"` instead of `"Clip Role Tagger: Tag as: Bass"`. `package.json`'s identifier moved to `tagit` for consistency; the GitHub repo slug is unchanged. See DEVLOG.md. Future `.ablx` builds are named `TaGiT-<version>.ablx` — the published v1.0.0 release keeps its original filename.
 - Settings dialog: reworked dark-mode contrast (secondary/hint text, borders, and the window/control/field surfaces were all too close together — see Fixed below), gave the role list more breathing room from its own border, and merged the Export/Import Load/Close buttons onto the same row as Cancel/Save (left- vs. right-aligned) instead of stacking as two separate rows.
 
 ### Fixed
